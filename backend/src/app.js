@@ -23,10 +23,12 @@ app.use(express.urlencoded({ extended: true }));
 const sensorRoutes = require('./routes/sensors');
 const deviceRoutes = require('./routes/devices');
 const strategyRoutes = require('./routes/strategies');
+const settingsRoutes = require('./routes/settings');
 
 app.use('/api/sensors', sensorRoutes);
 app.use('/api/devices', deviceRoutes);
 app.use('/api/strategies', strategyRoutes);
+app.use('/api/settings', settingsRoutes);
 
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
